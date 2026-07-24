@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIMATIC 仿真器 · 梯形图在线调试</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- 顶部标题栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">⚙</span>
+      <span class="brand-name">SIMATIC&nbsp;LAD&nbsp;Simulator</span>
+      <span class="brand-sub">梯形图仿真 · 在线调试</span>
+    </div>
+    <div class="sim-controls">
+      <button id="btn-run" class="btn-run">▶ 仿真</button>
+      <button id="btn-stop" class="btn-stop" disabled>■ 停止</button>
+      <button id="btn-step" class="btn-step">⏭ 单步</button>
+      <button id="btn-reset" class="btn-reset">↺ 复位</button>
+      <button id="btn-clear" class="btn-clear">🗑 清空梯形图</button>
+      <span id="sim-badge" class="sim-badge">○ 已停止</span>
+      <span class="keymap-hint" title="键盘数字键映射：0-7→I0.0…I0.7，8-9→I1.0…I1.1（按下接通、松开断开）">⌨ 0-9 → 输入 I0.0…I1.1</span>
+    </div>
+  </header>
+
+  <!-- 选项卡 -->
+  <nav class="tabs">
+    <button class="tab active" data-tab="lad">梯形图编辑器</button>
+    <button class="tab" data-tab="vars">变量表</button>
+    <button class="tab" data-tab="config">组态配置</button>
+    <button class="tab" data-tab="monitor">在线监控</button>
+  </nav>
+
+  <div class="workspace">
+    <main class="content">
+      <!-- 梯形图 -->
+      <section id="panel-lad" class="panel active">
+        <div class="lad-toolbar">
+          <button id="btn-new-nw" class="btn-mini">＋ 新建网络</button>
+          <button id="btn-del-nw" class="btn-mini danger">－ 删除网络</button>
+          <span class="lad-tip">拖拽或点击左侧指令插入 · 点击图元选中后可编辑/并联/删除</span>
+        </div>
+        <div class="lad-body">
+          <aside id="lad-palette" class="lad-palette"></aside>
+          <div id="lad-canvas" class="lad-canvas"></div>
+          <aside id="lad-inspector" class="lad-inspector"></aside>
+        </div>
+      </section>
+
+      <!-- 变量表 -->
+      <section id="panel-vars" class="panel"></section>
+
+      <!-- 组态配置 -->
+      <section id="panel-config" class="panel"></section>
+
+      <!-- 在线监控 -->
+      <section id="panel-monitor" class="panel"></section>
+    </main>
+
+    <!-- 右侧常驻在线监控（以“在线监控”表格完整替换原 I/O LED 状态栏） -->
+    <aside id="monitor-side" class="monitor-side"></aside>
+  </div>
+
+  <!-- 底部状态栏：仿真状态 / 仿真时间 / 扫描周期等，固定底部不随页面滚动 -->
+  <footer id="status-bar" class="status-bar"></footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/model.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/variables.js"></script>
+  <script src="js/monitor.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/varedit.js"></script>
+  <script src="js/keymap.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

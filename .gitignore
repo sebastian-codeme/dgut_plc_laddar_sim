@@ -1,0 +1,8 @@
+# WorkBuddy 工作区元数据（不属于应用本身）
+.workbuddy/
+
+# 操作系统文件
+.DS_Store
+
+# 日志
+*.log
